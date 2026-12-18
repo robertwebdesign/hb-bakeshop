@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HB Bakeshop (formerly Delight) | Spanish Bread & Filipino Breads in Jaro, Iloilo City</title>
+<meta name="description" content="HB Bakeshop, formerly Delight, at 15 Fajardo St, Jaro, Iloilo City. Home of the well-loved Spanish bread and fresh Filipino breads. Open from 5:30 AM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#F3E3C7;
+    --paper:#FBF3E4;
+    --red:#B8322A;
+    --red-d:#8F241E;
+    --mustard:#E9A93A;
+    --brown:#4A2C1A;
+    --muted:#7D6250;
+    --line:#E6D1AE;
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --sans:"Nunito Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--brown);background:var(--paper);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.025em}
+  h2{font-size:clamp(38px,5vw,62px);margin:12px 0 18px}
+  .kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  .lead{color:var(--muted);font-size:18px;max-width:560px}
+  .hl{background:linear-gradient(transparent 62%,rgba(233,169,58,.55) 62%);padding:0 4px}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:800;font-size:15px;transition:.2s;border:2.5px solid var(--brown)}
+  .btn-red{background:var(--red);border-color:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-d);border-color:var(--red-d)}
+  .btn-out:hover{background:var(--brown);color:var(--paper)}
+
+  /* rebrand banner */
+  .rebrand{background:var(--brown);color:var(--kraft);text-align:center;font-size:14.5px;padding:10px 16px}
+  .rebrand b{color:var(--mustard)}
+
+  nav{border-bottom:2px dashed var(--line);background:var(--paper);position:sticky;top:0;z-index:30}
+  .nav-in{display:flex;justify-content:space-between;align-items:center;height:76px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .seal{width:50px;height:50px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.04em;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--red)}
+  .logo-t{font-family:var(--display);font-weight:800;font-size:23px;line-height:1}
+  .logo-t small{display:block;font-family:var(--sans);font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:3px}
+  .nav-links{display:flex;gap:30px;font-weight:700;font-size:15px}
+  .nav-links a:hover{color:var(--red)}
+  nav .btn{padding:11px 20px;font-size:14px}
+
+  /* hero */
+  .hero{padding:70px 0 100px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+  .hero h1{font-size:clamp(50px,7vw,96px);margin:18px 0 24px}
+  .hero h1 .red{color:var(--red)}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}
+  .fact{background:var(--kraft);border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
+  .fact b{color:var(--red)}
+
+  .bag{position:relative;background:var(--kraft);border:3px solid var(--brown);border-radius:12px 12px 26px 26px;aspect-ratio:4/5;max-width:400px;margin:0 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:14px 14px 0 var(--brown)}
+  .bag::before{content:"";position:absolute;top:0;left:0;right:0;height:38px;border-bottom:3px dashed var(--brown);background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(74,44,26,.06) 14px 28px)}
+  .bag .seal{width:120px;height:120px;font-size:46px;margin-bottom:18px;box-shadow:0 0 0 6px var(--kraft),0 0 0 10px var(--red)}
+  .bag .name{font-family:var(--display);font-weight:800;font-size:40px;line-height:1}
+  .bag .since{font-weight:700;color:var(--muted);margin-top:8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+  .bag .breads{margin-top:24px}
+  .bag svg{width:180px}
+  .stamp{position:absolute;top:-26px;right:-26px;width:118px;height:118px;border-radius:50%;background:var(--mustard);color:var(--brown);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:15px;line-height:1.1;transform:rotate(14deg);border:3px solid var(--brown)}
+
+  /* spotlight */
+  .spot{background:var(--red);color:#fff;padding:100px 0;position:relative;overflow:hidden}
+  .spot-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+  .spot .kicker{color:var(--mustard)}
+  .spot h2{color:#fff}
+  .spot p{color:#F7D9D3;font-size:18px;max-width:520px}
+  .spot .art{background:var(--paper);border-radius:28px;padding:40px;display:grid;place-items:center;border:3px solid var(--brown);box-shadow:12px 12px 0 var(--red-d)}
+  .spot .art svg{width:100%;max-width:380px}
+  .quotes{display:grid;gap:12px;margin-top:30px}
+  .quotes div{background:rgba(255,255,255,.1);border-left:4px solid var(--mustard);padding:12px 18px;border-radius:0 12px 12px 0;font-weight:700;font-size:17px}
+  .quotes small{display:block;font-weight:400;color:#F1C2BA;font-size:13px}
+
+  /* breads grid */
+  section{padding:100px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+  .breads-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .bread{background:#fff;border:2.5px solid var(--brown);border-radius:22px;padding:26px;display:flex;gap:18px;align-items:center;transition:.2s}
+  .bread:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--brown)}
+  .bread .ic{flex:none;width:72px;height:72px;border-radius:18px;background:var(--kraft);display:grid;place-items:center}
+  .bread .ic svg{width:52px}
+  .bread h3{font-size:22px;margin-bottom:4px}
+  .bread p{font-size:14.5px;color:var(--muted);line-height:1.45}
+  .bread.star{background:var(--mustard)}
+  .bread.star .ic{background:#fff}
+  .bread.star p{color:var(--brown)}
+  .note{margin-top:26px;font-size:15px;color:var(--muted)}
+
+  /* morning band */
+  .morning{background:var(--kraft);border-top:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+  .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .m{background:var(--paper);border-radius:22px;padding:32px 28px;border:2px solid var(--line)}
+  .m .time{font-family:var(--display);font-size:42px;font-weight:800;color:var(--red);line-height:1}
+  .m h3{font-size:22px;margin:12px 0 6px}
+  .m p{color:var(--muted);font-size:15px}
+
+  /* visit */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .hours{background:#fff;border:2.5px solid var(--brown);border-radius:24px;padding:34px;box-shadow:8px 8px 0 var(--brown)}
+  .hours table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+  .hours td{padding:11px 0;border-bottom:1.5px dashed var(--line)}
+  .hours td:last-child{text-align:right;font-weight:800}
+  .hours tr:last-child td{border:0}
+  .addr{margin-top:28px;display:grid;gap:18px}
+  .addr h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .addr p{font-size:17px;font-weight:600}
+  .map{border-radius:24px;overflow:hidden;border:2.5px solid var(--brown);min-height:460px;background:var(--kraft)}
+  .map iframe{width:100%;height:100%;min-height:460px;border:0}
+
+  footer{background:var(--brown);color:#D8C2A4;padding:40px 0;font-size:14px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer .logo-t{color:var(--kraft)}
+  footer .logo-t small{color:#BFA584}
+
+  .mbar{display:none}
+
+  @media (max-width:960px){
+    .hero-grid,.spot-grid,.visit-grid{grid-template-columns:1fr}
+    .breads-grid,.m-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .bag{max-width:340px}
+  }
+  @media (max-width:600px){
+    section,.spot{padding:76px 0}
+    .hero{padding:40px 0 80px}
+    .breads-grid,.m-grid{grid-template-columns:1fr}
+    .stamp{width:96px;height:96px;font-size:13px;right:-8px;top:-20px}
+    .bag{box-shadow:8px 8px 0 var(--brown)}
+    nav .btn{display:none}
+    .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:14px;z-index:50}
+    .mbar .btn{flex:1;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+    footer{padding-bottom:100px}
+  }
+  .ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.22em;flex:none}.rebrand .ico{color:var(--mustard)}.fact .ico{color:var(--red)}
+
+  /* MOBILE MENU */
+  .nav-toggle{display:none;position:relative;width:44px;height:44px;flex:none;margin-left:12px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+  .nav-toggle span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+  .nav-toggle span:nth-child(1){top:15px}.nav-toggle span:nth-child(2){top:21px}.nav-toggle span:nth-child(3){top:27px}
+  nav.open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  nav.open .nav-toggle span:nth-child(2){opacity:0}
+  nav.open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav-links .nav-cta{display:none}
+  @media (max-width:960px){
+    .nav-toggle{display:block}
+    .nav-in>:nth-last-child(2):not(.nav-links){margin-left:auto}
+    nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;z-index:60;background:var(--paper);padding:6px 24px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 22px 36px -22px rgba(0,0,0,.4)}
+    nav.open .nav-links>a:not(.nav-cta){padding:14px 0;border-bottom:1px solid var(--line)}
+    nav.open .nav-links>a::after{display:none}
+  }
+  @media (max-width:600px){
+    nav.open .nav-links .nav-cta{display:flex;justify-content:center;margin-top:18px}
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div style="background:#1f2328;color:#f3f4f6;font:500 13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:9px 14px;position:relative;z-index:100">Preview website prepared for <strong>HB Bakeshop (formerly Delight)</strong> &middot; not yet the official site</div>
+
+
+<div class="rebrand"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> <b>Delight Bakeshop is now HB Bakeshop!</b> Same oven, same bakers, same Spanish bread you love.</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span class="seal">HB</span><span class="logo-t">HB Bakeshop<small>formerly Delight · Jaro</small></span></a>
+    <div class="nav-links" id="site-menu">
+      <a href="#spanish-bread">Spanish Bread</a>
+      <a href="#breads">Our Breads</a>
+      <a href="#visit">Hours & Location</a>
+      <a class="btn btn-red nav-cta" href="https://www.facebook.com/profile.php?id=61583930020369" target="_blank" rel="noopener">Message Us</a>
+    </div>
+    <a class="btn btn-red" href="https://www.facebook.com/profile.php?id=61583930020369" target="_blank" rel="noopener">Message Us</a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Neighbourhood bakery · Fajardo St, Jaro</span>
+      <h1>Your favourite <span class="red">Spanish bread</span> has a <span class="hl">new name.</span></h1>
+      <p class="lead">Delight is now <b>HB Bakeshop</b>. Same well-loved breads, baked fresh every morning from 5:30 AM for your almusal, merienda and pasalubong.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="https://www.facebook.com/profile.php?id=61583930020369" target="_blank" rel="noopener">Order on Facebook →</a>
+        <a class="btn btn-out" href="#visit">Find the Shop</a>
+      </div>
+      <div class="facts">
+        <span class="fact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <b>5.0</b> on Google</span>
+        <span class="fact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> <b>3.3K</b> followers</span>
+        <span class="fact"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> Open <b>5:30 AM</b></span>
+      </div>
+    </div>
+
+    <div style="position:relative;padding:20px">
+      <div class="bag">
+        <span class="stamp">Formerly<br>Delight!</span>
+        <span class="seal">HB</span>
+        <div class="name">HB Bakeshop</div>
+        <div class="since">Freshly baked in Jaro</div>
+        <div class="breads">
+          <svg viewBox="0 0 180 60" aria-hidden="true"><g><rect x="6" y="20" width="76" height="30" rx="15" fill="#D98A3D"/><rect x="10" y="22" width="68" height="22" rx="11" fill="#E9A45A"/><path d="M18 34h52" stroke="#F6DDB5" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/></g><g><rect x="96" y="20" width="76" height="30" rx="15" fill="#D98A3D"/><rect x="100" y="22" width="68" height="22" rx="11" fill="#E9A45A"/><path d="M108 34h52" stroke="#F6DDB5" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/></g></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="spot" id="spanish-bread">
+  <div class="wrap spot-grid">
+    <div class="art">
+      <svg viewBox="0 0 400 260" aria-hidden="true">
+        <ellipse cx="200" cy="232" rx="170" ry="16" fill="#E6D1AE"/>
+        <g transform="rotate(-8 140 140)">
+          <rect x="30" y="96" width="220" height="86" rx="43" fill="#C9782F"/>
+          <rect x="38" y="100" width="204" height="70" rx="35" fill="#E39A4F"/>
+          <path d="M60 120 Q140 108 220 120" stroke="#F8E2B9" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <g fill="#F7E7C8"><circle cx="70" cy="146" r="4"/><circle cx="100" cy="152" r="3.5"/><circle cx="132" cy="148" r="4"/><circle cx="164" cy="154" r="3.5"/><circle cx="196" cy="147" r="4"/><circle cx="222" cy="151" r="3.5"/></g>
+        </g>
+        <g transform="rotate(6 260 170)">
+          <rect x="150" y="132" width="220" height="86" rx="43" fill="#C9782F"/>
+          <rect x="158" y="136" width="204" height="70" rx="35" fill="#E39A4F"/>
+          <path d="M180 156 Q260 144 340 156" stroke="#F8E2B9" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <g fill="#F7E7C8"><circle cx="190" cy="182" r="4"/><circle cx="222" cy="188" r="3.5"/><circle cx="254" cy="184" r="4"/><circle cx="286" cy="190" r="3.5"/><circle cx="318" cy="183" r="4"/></g>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="kicker">The one everyone comes back for</span>
+      <h2>Our well-loved Spanish Bread</h2>
+      <p>Soft, buttery rolls with a sweet, rich filling and a crumbly, sugary coating. Best eaten warm with your morning coffee, and very hard to stop at one.</p>
+      <div class="quotes">
+        <div>“The best Spanish bread”<small>Erika H. · Google review</small></div>
+        <div>“Very addicting and very affordable.”<small>Langston B. · Google review</small></div>
+        <div>“Love the Spanish Bread <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>”<small>Jo G. · Google review</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="breads">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Fresh every day</span>
+        <h2>Your favourite<br>Filipino breads</h2>
+      </div>
+      <p class="lead">Classic panaderya favourites, baked the way Jaro has always loved them. Message us to reserve a big order.</p>
+    </div>
+    <div class="breads-grid">
+      <div class="bread star"><div class="ic"><svg viewBox="0 0 60 40"><rect x="4" y="10" width="52" height="22" rx="11" fill="#E39A4F"/><path d="M12 20h36" stroke="#F8E2B9" stroke-width="4" stroke-linecap="round"/></svg></div><div><h3>Spanish Bread</h3><p>Our best-seller. Buttery, sweet and addicting.</p></div></div>
+      <div class="bread"><div class="ic"><svg viewBox="0 0 60 40"><ellipse cx="20" cy="24" rx="14" ry="11" fill="#D98A3D"/><ellipse cx="40" cy="24" rx="14" ry="11" fill="#E39A4F"/><g fill="#F6E6CC"><circle cx="16" cy="20" r="1.6"/><circle cx="24" cy="23" r="1.6"/><circle cx="38" cy="19" r="1.6"/><circle cx="45" cy="24" r="1.6"/></g></svg></div><div><h3>Pandesal</h3><p>Warm and soft, ready from early morning.</p></div></div>
+      <div class="bread"><div class="ic"><svg viewBox="0 0 60 40"><path d="M10 30 Q30 2 50 30 Z" fill="#E6A85A"/><path d="M14 30 Q30 10 46 30" fill="#F6E6CC"/><g fill="#E9C46A"><circle cx="24" cy="20" r="2"/><circle cx="32" cy="18" r="2"/><circle cx="36" cy="24" r="2"/></g></svg></div><div><h3>Ensaymada</h3><p>Buttery swirl topped with sugar and cheese.</p></div></div>
+      <div class="bread"><div class="ic"><svg viewBox="0 0 60 40"><rect x="8" y="12" width="44" height="20" rx="8" fill="#E39A4F"/><path d="M18 12v20M30 12v20M42 12v20" stroke="#C9782F" stroke-width="2"/></svg></div><div><h3>Pan de Coco</h3><p>Soft bun filled with sweet coconut.</p></div></div>
+      <div class="bread"><div class="ic"><svg viewBox="0 0 60 40"><ellipse cx="30" cy="22" rx="22" ry="13" fill="#F0C77E"/><ellipse cx="30" cy="20" rx="18" ry="9" fill="#F7DFAA"/></svg></div><div><h3>Cheese Bread</h3><p>Pillowy, lightly sweet with a cheesy finish.</p></div></div>
+      <div class="bread"><div class="ic"><svg viewBox="0 0 60 40"><path d="M8 30 Q8 10 30 10 Q52 10 52 30 Z" fill="#D98A3D"/><path d="M30 10 V30" stroke="#B86A28" stroke-width="3"/></svg></div><div><h3>Monay</h3><p>The dense, classic bread with a signature split.</p></div></div>
+    </div>
+    <p class="note">Bread selection varies daily. Message us to ask what's fresh or to pre-order for parties and events.</p>
+  </div>
+</section>
+
+<section class="morning">
+  <div class="wrap">
+    <span class="kicker">Here for your whole day</span>
+    <h2>From almusal to merienda</h2>
+    <div class="m-grid">
+      <div class="m"><div class="time">5:30 AM</div><h3>First batch out</h3><p>Grab warm bread on your way to school or work.</p></div>
+      <div class="m"><div class="time">3:00 PM</div><h3>Merienda time</h3><p>Spanish bread and coffee, the perfect afternoon break.</p></div>
+      <div class="m"><div class="time">Bulk</div><h3>Parties & events</h3><p>Pre-order by the dozen for meetings, birthdays and fiestas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="kicker">Hours & Location</span>
+      <h2>Drop by HB Bakeshop</h2>
+      <div class="hours">
+        <b style="font-family:var(--display);font-size:22px">Opening hours</b>
+        <table>
+          <tr><td>Monday – Saturday</td><td>5:30 AM – 6:30 PM</td></tr>
+          <tr><td>Sunday</td><td>5:30 AM – 12:00 NN</td></tr>
+        </table>
+      </div>
+      <div class="addr">
+        <div><h4>Address</h4><p>15 Fajardo St, Jaro, Iloilo City</p></div>
+        <div><h4>Email</h4><p><a href="mailto:hbbakeshop@gmail.com">hbbakeshop@gmail.com</a></p></div>
+      </div>
+      <div class="ctas" style="margin-top:28px">
+        <a class="btn btn-red" href="https://www.facebook.com/profile.php?id=61583930020369" target="_blank" rel="noopener">Message on Facebook</a>
+        <a class="btn btn-out" href="https://www.google.com/maps/place/HB+Bakeshop+%28formerly+Delight%29/data=!4m2!3m1!1s0x33aee5b8e6af4167:0x5f485cb533e5d226" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" title="Map to HB Bakeshop" src="https://www.google.com/maps?q=10.725435,122.5536543&z=17&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><span class="seal">HB</span><span class="logo-t">HB Bakeshop<small>formerly Delight</small></span></a>
+    <span>© 2026 HB Bakeshop · 15 Fajardo St, Jaro, Iloilo City</span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-red" href="https://www.facebook.com/profile.php?id=61583930020369" target="_blank" rel="noopener">Message to Order</a>
+</div>
+
+<script>
+(()=>{const n=document.querySelector('nav'),b=n&&n.querySelector('.nav-toggle');if(!b)return;
+const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};
+b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});
+n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
+addEventListener('resize',()=>{if(innerWidth>960)set(false)});})();
+</script>
+</body>
+</html>
